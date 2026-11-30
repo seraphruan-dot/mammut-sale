@@ -149,6 +149,50 @@
 </style>
 </head>
 <body>
+<!-- 访问口令门 -->
+<style>
+#gate{position:fixed;inset:0;background:linear-gradient(135deg,#1f2a44 0%,#2e4370 100%);z-index:99999;display:flex;align-items:center;justify-content:center}
+#gate .card{background:#fff;border-radius:14px;padding:36px 30px 28px;width:320px;max-width:88vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#gate h2{font-size:20px;color:#1f2a44;margin-bottom:6px;letter-spacing:1px}
+#gate p{font-size:13px;color:#999;margin-bottom:18px}
+#gate input{width:100%;height:44px;border:1px solid #d9dee6;border-radius:8px;padding:0 14px;font-size:16px;text-align:center;outline:none;margin-bottom:12px}
+#gate input:focus{border-color:#2e4370}
+#gate button{width:100%;height:44px;border:none;border-radius:8px;background:#2e4370;color:#fff;font-size:16px;cursor:pointer;letter-spacing:4px}
+#gate button:hover{background:#1f2a44}
+#gate .err{color:#d33;font-size:13px;height:18px;margin-top:10px}
+</style>
+<div id="gate">
+  <div class="card">
+    <h2>🦣 MAMMUT 年终特卖</h2>
+    <p>亲友专享 · 请输入访问口令</p>
+    <input id="gate-pwd" type="password" placeholder="访问口令" autocomplete="off">
+    <button onclick="gateTry()">进 入</button>
+    <div class="err" id="gate-err"></div>
+  </div>
+</div>
+<script>
+function _djb2(s){var h=5381;for(var i=0;i<s.length;i++){h=(((h<<5)+h)+s.charCodeAt(i))>>>0}return h}
+var GATE_HASH=2300766080;
+(function(){
+  var ok=false;
+  try{ok=localStorage.getItem('gate_ok')==='1'}catch(e){}
+  if(ok){var g=document.getElementById('gate');if(g)g.parentNode.removeChild(g);return}
+  var i=document.getElementById('gate-pwd');
+  i.addEventListener('keydown',function(e){if(e.key==='Enter')gateTry()});
+  setTimeout(function(){i.focus()},100);
+})();
+function gateTry(){
+  var v=document.getElementById('gate-pwd').value;
+  if(_djb2(v)===GATE_HASH){
+    try{localStorage.setItem('gate_ok','1')}catch(e){}
+    var g=document.getElementById('gate');if(g)g.parentNode.removeChild(g);
+  }else{
+    document.getElementById('gate-err').textContent='口令不正确，请重试';
+    document.getElementById('gate-pwd').value='';
+    document.getElementById('gate-pwd').focus();
+  }
+}
+</script>
 
 <div class="header">
   <h1>猛犸象 MAMMUT 年终特卖</h1>
